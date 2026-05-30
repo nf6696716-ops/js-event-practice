@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Events Practice</title>
+  <style>
+    body { font-family: Arial; background: #f5f7fa; padding: 20px; }
+    .card { background: white; padding: 25px; margin: 15px auto; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 400px; }
+    h2 { text-align: center; color: #1877f2; }
+    button { padding: 10px 20px; background: #42b72a; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; font-size: 16px; }
+    button:hover { opacity: 0.9; }
+    input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+    #output { margin-top: 15px; padding: 10px; background: #e7f3ff; border-radius: 5px; min-height: 30px; }
+    .counter { font-size: 40px; text-align: center; color: #1877f2; margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center">JS Events Practice Assignment</h2>
+
+  <!-- 1. CLICK EVENT Practice -->
+  <div class="card">
+    <h3>1. Click Event</h3>
+    <p>Button click karne par counter badhega</p>
+    <div class="counter" id="count">0</div>
+    <button id="clickBtn">Click Me!</button>
+    <button id="resetBtn">Reset</button>
+    <div id="clickOutput"></div>
+  </div>
+
+  <!-- 2. SUBMIT EVENT Practice -->
+  <div class="card">
+    <h3>2. Submit Event</h3>
+    <form id="myForm">
+      <input type="text" id="username" placeholder="Enter Name">
+      <input type="email" id="email" placeholder="Enter Email">
+      <button type="submit">Submit Form</button>
+    </form>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    // ========== 1. CLICK EVENT ==========
+    let count = 0;
+    
+    // getElementById se element select
+    const clickBtn = document.getElementById('clickBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const countDisplay = document.getElementById('count');
+    const clickOutput = document.getElementById('clickOutput');
+
+    // Arrow function: click event
+    clickBtn.addEventListener('click', () => {
+      count++; // count badhao
+      countDisplay.textContent = count; // DOM update
+      clickOutput.textContent = `Button ${count} dafa click hua!`;
+      clickOutput.style.color = 'green';
+    });
+
+    // Reset button ka click event
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      countDisplay.textContent = 0;
+      clickOutput.textContent = "Counter reset ho gaya!";
+      clickOutput.style.color = 'red';
+    });
+
+    // ========== 2. SUBMIT EVENT ==========
+    const myForm = document.querySelector('#myForm');
+    const output = document.getElementById('output');
+
+    // Arrow function: submit event
+    myForm.addEventListener('submit', (event) => {
+      event.preventDefault(); // page reload rokna - zaruri hai submit event me
+      
+      // DOM se values lena
+      const name = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      // Condition: khali form submit na ho
+      if(name === "" || email === "") {
+        output.textContent = "Error: Name aur Email dono likho!";
+        output.style.background = '#ffe7e7';
+        output.style.color = 'red';
+        return;
+      }
+
+      // Submit success
+      output.textContent = `Form Submit Ho Gaya! Name: ${name}, Email: ${email}`;
+      output.style.background = '#e7ffe7';
+      output.style.color = 'green';
+
+      // Console me bhi dikhao
+      console.log("Form Data:", {name, email});
+
+      // Form reset kar do
+      myForm.reset();
+    });
+
+    console.log("JS Events loaded successfully!");
+  </script>
+
+</body>
+</html>
